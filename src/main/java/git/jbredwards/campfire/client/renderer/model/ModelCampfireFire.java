@@ -31,6 +31,7 @@ import javax.annotation.Nullable;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Function;
 
 /**
@@ -99,7 +100,7 @@ public final class ModelCampfireFire implements IModel
         @Nonnull
         @Override
         public List<BakedQuad> getQuads(@Nullable IBlockState state, @Nullable EnumFacing side, long rand) {
-            final int color = forcedColor == -1 && state instanceof IExtendedBlockState ? ((IExtendedBlockState)state).getValue(ColorProperty.INSTANCE) : forcedColor;
+            final int color = forcedColor == -1 && state instanceof IExtendedBlockState ? Optional.ofNullable(((IExtendedBlockState)state).getValue(ColorProperty.INSTANCE)).orElse(-1) : forcedColor;
             final List<BakedQuad> bakedQuads = super.getQuads(state, side, rand);
             if(color == -1) return bakedQuads;
 
